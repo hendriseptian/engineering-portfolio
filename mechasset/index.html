@@ -122,6 +122,8 @@ function renderWorkspace(kind){
   setTable('review',d.headers.review,d.review);
   setTable('register',d.headers.register,d.register);
   setTable('export',d.headers.export,d.export);
+  const metrics={psv:['86','03','96%'],pv:['124','05','92%'],bvv:['47','02','98%']}[kind];
+  document.querySelectorAll('#screen-dashboard .stats .stat b').forEach((el,i)=>{if(i>0)el.textContent=metrics[i-1]});
   const mapping=document.querySelector('#screen-mapping .rows');
   if(mapping)mapping.innerHTML=d.mapping.map(row=>'<div class="mini"><b>'+row[0]+'</b><small>'+row[1]+'</small></div>').join('');
   const utNav=document.querySelector('[data-screen="ut"]');
