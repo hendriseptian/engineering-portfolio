@@ -1354,7 +1354,7 @@ ENGINEERING SOFTWARE SHOWCASE
 .software-eyebrow{font-size:11px;letter-spacing:2.5px;font-weight:800;color:#3981b2}
 .software-heading h2{font-size:38px;color:#0F4C81;margin:8px 0 12px}
 .software-heading p{font-size:16px;color:#687987}
-.software-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.software-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;width:100%}
 .software-card{background:#fff;border:1px solid #e0e8ef;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.07);transition:.3s}
 .software-card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(15,76,129,.13)}
 .software-card-top{height:130px;background:linear-gradient(125deg,#102f49,#1b6596);display:flex;align-items:center;justify-content:space-between;padding:25px 30px;color:white}
