@@ -1344,3 +1344,31 @@ model-viewer{
 
 }
 
+
+
+/*==================================================
+ENGINEERING SOFTWARE SHOWCASE
+==================================================*/
+.software-section{width:92%;max-width:1300px;margin:85px auto 90px;scroll-margin-top:95px}
+.software-heading{text-align:center;max-width:760px;margin:0 auto 34px}
+.software-eyebrow{font-size:11px;letter-spacing:2.5px;font-weight:800;color:#3981b2}
+.software-heading h2{font-size:38px;color:#0F4C81;margin:8px 0 12px}
+.software-heading p{font-size:16px;color:#687987}
+.software-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.software-card{background:#fff;border:1px solid #e0e8ef;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.07);transition:.3s}
+.software-card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(15,76,129,.13)}
+.software-card-top{height:130px;background:linear-gradient(125deg,#102f49,#1b6596);display:flex;align-items:center;justify-content:space-between;padding:25px 30px;color:white}
+.mech-software .software-card-top{background:linear-gradient(125deg,#183b54,#287da7)}
+.software-icon{width:58px;height:58px;border:2px solid #b8dcf1;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:17px;font-weight:900;letter-spacing:1px}
+.mech-software .software-icon{font-size:29px}
+.software-type{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#d1e7f5}
+.software-card-body{padding:26px 29px 28px}
+.software-card h3{font-size:24px;color:#173f5c;margin:0 0 10px}
+.software-card p{font-size:15px;line-height:1.7;color:#687987;min-height:76px}
+.software-tags{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 24px}
+.software-tags span{font-size:11px;color:#315f7e;background:#edf5fa;border:1px solid #dceaf3;padding:5px 9px;border-radius:20px}
+.software-link{display:inline-flex;align-items:center;gap:12px;background:#0F4C81;color:#fff;text-decoration:none;padding:11px 20px;border-radius:8px;font-size:14px;font-weight:700;transition:.2s}
+.software-link:hover{background:#083252;transform:translateY(-2px)}
+.software-link span{font-size:17px}
+.software-disclaimer{text-align:center;color:#81909b;font-size:12px;margin-top:20px}
+@media(max-width:768px){.software-section{margin:55px auto}.software-heading h2{font-size:30px}.software-heading p{font-size:15px}.software-grid{grid-template-columns:1fr;gap:17px}.software-card-top{height:105px;padding:20px}.software-card-body{padding:22px}.software-card p{min-height:0}}
