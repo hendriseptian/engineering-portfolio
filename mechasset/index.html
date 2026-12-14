@@ -24,4 +24,115 @@ function workspace(kind){document.querySelector('.layout').classList.remove('sel
 document.querySelectorAll('[data-workspace]').forEach(b=>b.addEventListener('click',()=>workspace(b.dataset.workspace)));
 document.querySelectorAll('[data-screen]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.screen==='selector'){document.querySelector('.layout').classList.add('selection-mode');document.getElementById('sidebar').classList.add('hide');document.querySelector('.bar').classList.add('hide');document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-selector').classList.add('active')}else show(b.dataset.screen)}));
 document.getElementById('sidebar').classList.add('hide');document.querySelector('.bar').classList.add('hide');
+
+/* EQUIPMENT-SPECIFIC FICTIONAL DEMO DATA */
+let currentWorkspace = null;
+const demoData = {
+  psv: {
+    dashboard: [
+      ['PSV-101','Pressure Safety Valve','12.5 kg/cm²','Verified'],
+      ['PSV-115','Pressure Safety Valve','10.0 kg/cm²','Verified'],
+      ['PSV-122','Pressure Safety Valve','8.5 kg/cm²','Review']
+    ],
+    documents: [
+      ['PSV-101_Datasheet.pdf','Valve Datasheet','2','Extracted'],
+      ['PSV-115_Technical_Datasheet.pdf','Vendor Datasheet','4','Extracted'],
+      ['PSV-122_Nameplate.pdf','Nameplate / Data Sheet','1','Ready']
+    ],
+    mapping: [['Tag Number','→ PSV Tag Number'],['Set Pressure','→ Set Pressure'],['Relieving Capacity','→ Capacity'],['Manufacturer','→ Manufacturer'],['Model Number','→ Model'],['Orifice Designation','→ API Orifice']],
+    review: [
+      ['PSV-101','Consolidated','1900 Series','12.5 kg/cm²','Verified'],
+      ['PSV-115','Anderson Greenwood','81P','10.0 kg/cm²','Verified'],
+      ['PSV-122','LESER','441 Series','8.5 kg/cm²','Review']
+    ],
+    register: [
+      ['1','PSV-101','PSV','Consolidated','12.5 kg/cm²'],
+      ['2','PSV-115','PSV','Anderson Greenwood','10.0 kg/cm²'],
+      ['3','PSV-122','PSV','LESER','8.5 kg/cm²']
+    ],
+    export: [['1','PSV-101','Pressure Safety Valve','12.5 kg/cm²'],['2','PSV-115','Pressure Safety Valve','10.0 kg/cm²'],['3','PSV-122','Pressure Safety Valve','8.5 kg/cm²']],
+    headers: {dashboard:['TAG NUMBER','EQUIPMENT','SET PRESSURE','STATUS'],review:['TAG','MANUFACTURER','MODEL','SET PRESSURE','REVIEW'],register:['NO.','TAG NUMBER','TYPE','MANUFACTURER','SET PRESSURE'],export:['NO.','EQUIPMENT TAG','EQUIPMENT TYPE','SET PRESSURE']}
+  },
+  pv: {
+    dashboard: [
+      ['V-201','Pressure Vessel','14.0 kg/cm²','Verified'],
+      ['V-204','Pressure Vessel','16.5 kg/cm²','Verified'],
+      ['V-208','Pressure Vessel','12.0 kg/cm²','Review']
+    ],
+    documents: [
+      ['V-201_Vessel_Datasheet.pdf','Equipment Datasheet','5','Extracted'],
+      ['V-204_UT_Report_2024.pdf','Previous UT Report','8','Extracted'],
+      ['V-204_UT_Report_2026.pdf','Latest UT Report','10','Extracted'],
+      ['V-208_GA_Drawing.pdf','General Arrangement','3','Ready']
+    ],
+    mapping: [['Equipment Tag','→ Vessel Tag Number'],['Design Pressure','→ Design Pressure'],['Design Temperature','→ Design Temperature'],['Material Specification','→ Material'],['Nominal Thickness','→ Nominal Thickness'],['Corrosion Allowance','→ Corrosion Allowance'],['Previous UT Thickness','→ Previous Thickness'],['Last UT Thickness','→ Last Thickness']],
+    review: [
+      ['V-201','Pressure Vessel','Vertical Separator','14.0 kg/cm²','Verified'],
+      ['V-204','Pressure Vessel','Air Receiver','16.5 kg/cm²','Verified'],
+      ['V-208','Pressure Vessel','Process Drum','12.0 kg/cm²','Review']
+    ],
+    register: [
+      ['1','V-201','PV','Vertical Separator','14.0 kg/cm²'],
+      ['2','V-204','PV','Air Receiver','16.5 kg/cm²'],
+      ['3','V-208','PV','Process Drum','12.0 kg/cm²']
+    ],
+    export: [['1','V-201','Pressure Vessel','14.0 kg/cm²'],['2','V-204','Pressure Vessel','16.5 kg/cm²'],['3','V-208','Pressure Vessel','12.0 kg/cm²']],
+    headers: {dashboard:['TAG NUMBER','EQUIPMENT','DESIGN PRESSURE','STATUS'],review:['TAG','EQUIPMENT TYPE','VESSEL SERVICE','DESIGN PRESSURE','REVIEW'],register:['NO.','TAG NUMBER','TYPE','EQUIPMENT DESCRIPTION','DESIGN PRESSURE'],export:['NO.','EQUIPMENT TAG','EQUIPMENT TYPE','DESIGN PRESSURE']}
+  },
+  bvv: {
+    dashboard: [
+      ['BV-301','Breather Valve','+75 mmH₂O','Verified'],
+      ['PVV-302','Pressure/Vacuum Valve','+100 / -25 mmH₂O','Verified'],
+      ['BV-305','Breather Valve','+50 mmH₂O','Review']
+    ],
+    documents: [
+      ['BV-301_Datasheet.pdf','Breather Valve Datasheet','3','Extracted'],
+      ['PVV-302_Vendor_Document.pdf','Pressure/Vacuum Valve','6','Extracted'],
+      ['BV-305_Nameplate_Record.pdf','Nameplate Record','1','Ready']
+    ],
+    mapping: [['Equipment Tag','→ Valve Tag Number'],['Valve Type','→ Breather / P-V Valve'],['Pressure Setting','→ Pressure Setting'],['Vacuum Setting','→ Vacuum Setting'],['End Connection','→ Connection Size'],['Manufacturer','→ Manufacturer'],['Model Number','→ Model Number']],
+    review: [
+      ['BV-301','Groth','1200A','+75 mmH₂O','Verified'],
+      ['PVV-302','Protectoseal','8540 Series','+100 / -25 mmH₂O','Verified'],
+      ['BV-305','金','Model 1300','+50 mmH₂O','Review']
+    ],
+    register: [
+      ['1','BV-301','BV','Groth 1200A','+75 mmH₂O'],
+      ['2','PVV-302','PVV','Protectoseal 8540','+100 / -25 mmH₂O'],
+      ['3','BV-305','BV','Model 1300','+50 mmH₂O']
+    ],
+    export: [['1','BV-301','Breather Valve','+75 mmH₂O'],['2','PVV-302','Pressure/Vacuum Valve','+100 / -25 mmH₂O'],['3','BV-305','Breather Valve','+50 mmH₂O']],
+    headers: {dashboard:['TAG NUMBER','EQUIPMENT','PRESSURE / VACUUM SETTING','STATUS'],review:['TAG','MANUFACTURER','MODEL','PRESSURE / VACUUM SETTING','REVIEW'],register:['NO.','TAG NUMBER','TYPE','MANUFACTURER / MODEL','PRESSURE / VACUUM SETTING'],export:['NO.','EQUIPMENT TAG','EQUIPMENT TYPE','PRESSURE / VACUUM SETTING']}
+  }
+};
+function cells(rows){return rows.map(row=>'<tr>'+row.map((v,i)=>'<td>'+(i===row.length-1 && ['Verified','Review','Extracted','Ready'].includes(v)?'<span class="status">'+v+'</span>':v)+'</td>').join('')+'</tr>').join('')}
+function setTable(section, headers, rows){
+  const table=document.querySelector('#screen-'+section+' table');
+  if(!table)return;
+  table.querySelector('thead').innerHTML='<tr>'+headers.map(v=>'<th>'+v+'</th>').join('')+'</tr>';
+  table.querySelector('tbody').innerHTML=cells(rows);
+}
+function renderWorkspace(kind){
+  currentWorkspace=kind;
+  const d=demoData[kind];
+  const utButton=document.querySelector('[data-screen="ut"]');
+  if(utButton)utButton.classList.toggle('hide',kind!=='pv');
+  setTable('dashboard',d.headers.dashboard,d.dashboard);
+  setTable('extraction',['DOCUMENT','DOCUMENT TYPE','PAGES','STATUS'],d.documents);
+  setTable('review',d.headers.review,d.review);
+  setTable('register',d.headers.register,d.register);
+  setTable('export',d.headers.export,d.export);
+  const mapping=document.querySelector('#screen-mapping .rows');
+  if(mapping)mapping.innerHTML=d.mapping.map(row=>'<div class="mini"><b>'+row[0]+'</b><small>'+row[1]+'</small></div>').join('');
+  const utNav=document.querySelector('[data-screen="ut"]');
+  if(kind==='pv'){
+    const ut=document.querySelector('#screen-ut .panel');
+    if(ut)ut.innerHTML='<h3>V-204 · UT Thickness Comparison</h3><div class="stats"><div class="stat"><span>Previous UT · 2024</span><b>8.42 mm</b></div><div class="stat"><span>Last UT · 2026</span><b>8.16 mm</b></div><div class="stat"><span>Thickness Loss</span><b>0.26 mm</b></div><div class="stat"><span>Nominal Thickness</span><b>10.00 mm</b></div></div><div class="notice">PV-specific sample data. Previous and latest UT reports are fictional and provided for demonstration only.</div>';
+  }
+}
+const originalWorkspace = workspace;
+workspace = function(kind){originalWorkspace(kind);renderWorkspace(kind)};
+const originalShow = show;
+show = function(name){if(name==='ut' && currentWorkspace!=='pv')return;originalShow(name)};
+
 </script></body></html>
