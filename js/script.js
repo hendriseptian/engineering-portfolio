@@ -933,3 +933,23 @@ console.log(
 /*==================================================
 END
 ==================================================*/
+
+
+/*==================================================
+ENGINEERING SOFTWARE NAVIGATION
+==================================================*/
+const softwareMenuItem = document.createElement("li");
+softwareMenuItem.innerHTML = '<a href="#engineering-software">Engineering Software</a>';
+menu.appendChild(softwareMenuItem);
+
+const softwareSectionElement = document.getElementById("engineering-software");
+const softwareMenuLink = softwareMenuItem.querySelector("a");
+window.addEventListener("scroll", () => {
+    if (!softwareSectionElement) return;
+    const top = softwareSectionElement.offsetTop - 150;
+    const bottom = top + softwareSectionElement.offsetHeight;
+    if (window.scrollY >= top && window.scrollY < bottom) {
+        document.querySelectorAll("#menu a").forEach(link => link.classList.remove("active"));
+        softwareMenuLink.classList.add("active");
+    }
+});
