@@ -2029,3 +2029,30 @@ REFERENCE LAYOUT — COMPACT CENTERED PORTFOLIO
   #portfolio .preview{height:210px!important}
   .software-grid{grid-template-columns:1fr}
 }
+
+
+/* ABOUT SECTION — vertically center the description against the heading */
+#about .about-grid{
+  display:grid;
+  grid-template-columns:.7fr 1.3fr;
+  align-items:center!important;
+  gap:45px;
+}
+#about .about-grid>p{
+  align-self:center;
+  margin:0!important;
+  transform:translateY(7px);
+}
+#about .about-grid>div{
+  align-self:center;
+}
+@media(max-width:800px){
+  #about .about-grid{
+    grid-template-columns:1fr;
+    gap:14px;
+    align-items:start!important;
+  }
+  #about .about-grid>p{
+    transform:none;
+  }
+}
