@@ -1563,3 +1563,147 @@ footer{margin-top:0;background:#091725;color:#8299aa;border-top:1px solid var(--
 #loading{background:#091725;color:var(--m-cyan)}
 @media(max-width:800px){.main-nav{display:none}.site-nav{height:62px}.software-grid{grid-template-columns:1fr}.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-grid{grid-template-columns:1fr;gap:15px}.contact-panel{display:block}.contact-actions{margin-top:18px}}
 @media(max-width:600px){.modern-wrap{width:100%}.modern-hero{padding:58px 15px}.modern-hero h1{font-size:38px}.modern-hero h2{font-size:16px}.modern-hero p{font-size:13px}.modern-intro{padding:55px 15px 20px!important}.project-filters{gap:6px}.project-filter{font-size:11px;padding:7px 10px}#portfolio{width:calc(100% - 30px);margin-top:15px}.project-content{padding:16px}.project h2{font-size:20px}.preview{height:220px}.software-section{padding:55px 15px}.models-section{padding:55px 0}.models-section h2{font-size:30px}.modern-section{padding:55px 15px}.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-panel{padding:22px}.contact-actions a{font-size:12px}}
+
+
+/* ==================================================
+LAYOUT & DARK THEME CLEANUP — FIX WHITE NAV / WIDTH
+================================================== */
+:root{
+  --m-bg:#091725;
+  --m-panel:#10263a;
+  --m-line:#29445a;
+  --m-text:#edf5fb;
+  --m-muted:#a4b7c7;
+  --m-cyan:#78d4e8;
+}
+html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+  background:var(--m-bg)!important;
+  color:var(--m-text);
+}
+body{margin:0}
+
+/* Prevent legacy global nav rules from painting the modern navigation white. */
+.site-header{
+  width:100%;
+  background:rgba(8,21,34,.96)!important;
+  border-bottom:1px solid var(--m-line);
+}
+.site-header .site-nav{
+  width:min(1240px,calc(100% - 48px));
+  margin:0 auto;
+}
+.site-header .main-nav{
+  position:static;
+  top:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(14px,2.4vw,34px);
+  width:auto;
+  max-width:none;
+  margin:0;
+  padding:0;
+  background:transparent!important;
+  box-shadow:none!important;
+  white-space:normal;
+  overflow:visible;
+}
+.site-header .main-nav a{
+  display:inline-flex;
+  padding:8px 4px;
+  border-radius:0;
+  background:transparent!important;
+  color:var(--m-muted);
+  font-size:13px;
+  text-decoration:none;
+}
+.site-header .main-nav a:hover,
+.site-header .main-nav a:focus{color:#fff}
+
+/* One consistent centered content width across all portfolio sections. */
+.modern-wrap,
+.site-header .site-nav{
+  max-width:1240px;
+}
+.modern-hero .modern-wrap{
+  width:min(1240px,calc(100% - 48px));
+}
+.intro.modern-intro{
+  width:min(1240px,calc(100% - 48px));
+  max-width:1240px;
+  margin:0 auto;
+  padding:72px 0 24px;
+  background:transparent!important;
+  text-align:left;
+}
+#portfolio{
+  width:min(1240px,calc(100% - 48px));
+  max-width:1240px;
+  margin:20px auto 76px;
+}
+.project{
+  width:100%;
+  background:var(--m-panel)!important;
+  border:1px solid var(--m-line);
+  color:var(--m-text);
+}
+.project-content{width:100%}
+.software-section{
+  width:100%;
+  background:#0c1d2c!important;
+}
+.software-card,.model-card,.skill-card{
+  background:var(--m-panel)!important;
+  color:var(--m-text);
+}
+.models-section{
+  width:min(1240px,calc(100% - 48px));
+  max-width:1240px;
+}
+.modern-section{background:var(--m-bg)}
+.about-section{background:#0c1d2c!important}
+.contact-section{background:var(--m-bg)!important}
+footer{background:#091725!important;color:#8299aa}
+
+/* Keep drawing sheets readable while removing the large white preview panel. */
+.preview{
+  display:block;
+  width:100%;
+  max-width:100%;
+  background:#10263a!important;
+  border:1px solid #35536a;
+  object-fit:contain;
+  object-position:center;
+  border-radius:10px;
+}
+.project-footer{width:100%}
+
+/* No legacy white surfaces should leak into modern sections. */
+.modern-hero,
+.modern-intro,
+.software-section,
+.models-section,
+.modern-section,
+.about-section,
+.contact-section{
+  color:var(--m-text);
+}
+.modern-hero{background:radial-gradient(ellipse at 80% 35%,#1c547766,transparent 40%),linear-gradient(180deg,#102a40,#091725)!important}
+#loading{background:#091725!important;color:var(--m-cyan)!important}
+
+@media(max-width:800px){
+  .site-header .site-nav{width:calc(100% - 30px)}
+  .site-header .main-nav{display:none}
+  .modern-hero .modern-wrap,
+  .intro.modern-intro,
+  #portfolio,
+  .models-section{width:calc(100% - 30px)}
+}
+@media(min-width:801px) and (max-width:1100px){
+  .site-header .main-nav{gap:12px}
+  .site-brand{font-size:11px}
+  .nav-cta{font-size:12px;padding:9px 12px}
+}
