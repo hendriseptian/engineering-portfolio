@@ -602,7 +602,7 @@ function preloadProject(project){
 
 }
 
-projects.forEach(preloadProject);
+// Preview images load lazily in the browser; do not preload every full-size drawing.
 /*==================================================
 PART 3
 ZOOM - DRAG - SWIPE - FINAL
@@ -952,4 +952,20 @@ window.addEventListener("scroll", () => {
         document.querySelectorAll("#menu a").forEach(link => link.classList.remove("active"));
         softwareMenuLink.classList.add("active");
     }
+});
+
+/* Modern portfolio category filters */
+document.querySelectorAll(".project-filter").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".project-filter").forEach(item=>item.classList.toggle("active",item===button));
+  const filter=button.dataset.filter;
+  document.querySelectorAll("#portfolio .project").forEach(card=>{
+   const title=card.querySelector("h2")?.textContent||"";
+   const description=card.querySelector(".description")?.textContent||"";
+   const category= /piping|pipeline|instrumentation|process/i.test(title+" "+description)?"piping":
+     /structural|steel building/i.test(title)?"structural":
+     /insulation|downspot/i.test(title)?"architectural":"mechanical";
+   card.hidden=filter!=="all"&&category!==filter;
+  });
+ });
 });
