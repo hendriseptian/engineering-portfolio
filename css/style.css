@@ -1707,3 +1707,133 @@ footer{background:#091725!important;color:#8299aa}
   .site-brand{font-size:11px}
   .nav-cta{font-size:12px;padding:9px 12px}
 }
+
+
+/* FINAL ALIGNMENT FIX — HERO, FILTERS, GALLERY WIDTH */
+*,*::before,*::after{box-sizing:border-box}
+html,body{min-width:320px;width:100%;margin:0;overflow-x:clip}
+.site-header{position:sticky;top:0;z-index:1000}
+.modern-hero{
+  position:relative;
+  display:block;
+  width:100%;
+  min-height:0;
+  padding:76px 0 38px!important;
+  overflow:visible;
+}
+.modern-hero .modern-wrap{
+  display:block;
+  width:min(1160px,calc(100% - 48px))!important;
+  max-width:1160px!important;
+  margin:0 auto!important;
+  padding:0!important;
+}
+.modern-hero h1{
+  display:block;
+  margin:0 0 14px!important;
+  padding:0;
+  line-height:1.08!important;
+}
+.modern-hero h2{margin:0 0 18px!important;line-height:1.5}
+.modern-hero p{margin:0;max-width:830px}
+.modern-actions{margin:25px 0 20px!important}
+.hero-chips{margin:0}
+.modern-hero .project-filters{
+  display:flex;
+  width:min(1160px,calc(100% - 48px));
+  max-width:1160px;
+  margin:22px auto 0!important;
+  padding:0;
+  justify-content:flex-start;
+  align-items:center;
+  gap:8px;
+  background:transparent!important;
+  border:0;
+  box-shadow:none;
+}
+.project-filter{flex:0 0 auto}
+
+/* Gallery intro and generated project cards share the exact same grid. */
+.intro.modern-intro{
+  display:block;
+  width:min(1160px,calc(100% - 48px))!important;
+  max-width:1160px!important;
+  margin:0 auto!important;
+  padding:70px 0 22px!important;
+  background:transparent!important;
+}
+#portfolio{
+  display:block;
+  width:min(1160px,calc(100% - 48px))!important;
+  max-width:1160px!important;
+  margin:18px auto 76px!important;
+  padding:0!important;
+  background:transparent!important;
+}
+#portfolio .project{
+  display:block;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0;
+  margin:0 0 18px!important;
+  padding:0!important;
+  overflow:hidden;
+  box-sizing:border-box;
+}
+#portfolio .project-content{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0;
+  padding:22px!important;
+}
+#portfolio .preview{
+  display:block;
+  width:100%!important;
+  max-width:100%!important;
+  height:270px;
+  box-sizing:border-box;
+  object-fit:contain;
+  background:#e9eff3!important;
+}
+#portfolio .project-footer{
+  display:flex;
+  width:100%;
+  max-width:100%;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+/* Keep section headings and cards aligned at every viewport size. */
+.software-section>.software-heading,
+.software-section>.software-grid,
+.software-section>.software-disclaimer{
+  width:min(1160px,calc(100% - 48px));
+  max-width:1160px;
+}
+.models-section{
+  width:min(1160px,calc(100% - 48px))!important;
+  max-width:1160px!important;
+}
+@media(max-width:800px){
+  .modern-hero{padding:58px 0 30px!important}
+  .modern-hero .modern-wrap,
+  .modern-hero .project-filters,
+  .intro.modern-intro,
+  #portfolio,
+  .models-section,
+  .software-section>.software-heading,
+  .software-section>.software-grid,
+  .software-section>.software-disclaimer{
+    width:calc(100% - 30px)!important;
+  }
+  .intro.modern-intro{padding:54px 0 18px!important}
+  #portfolio{margin:14px auto 55px!important}
+  #portfolio .project-content{padding:16px!important}
+  #portfolio .preview{height:220px}
+  .modern-hero .project-filters{flex-wrap:wrap}
+}
+@media(max-width:420px){
+  .modern-hero h1{font-size:36px!important;letter-spacing:-1.2px}
+  .modern-hero h2{font-size:15px!important}
+}
