@@ -1372,3 +1372,121 @@ ENGINEERING SOFTWARE SHOWCASE
 .software-link span{font-size:17px}
 .software-disclaimer{text-align:center;color:#81909b;font-size:12px;margin-top:20px}
 @media(max-width:768px){.software-section{margin:55px auto}.software-heading h2{font-size:30px}.software-heading p{font-size:15px}.software-grid{grid-template-columns:1fr;gap:17px}.software-card-top{height:105px;padding:20px}.software-card-body{padding:22px}.software-card p{min-height:0}}
+
+
+/*==================================================
+PORTFOLIO HERO — MODERN NAVY STYLE
+==================================================*/
+
+header{
+    background:
+        radial-gradient(ellipse at 78% 32%, rgba(35,104,145,.28), transparent 42%),
+        linear-gradient(115deg,#10283b 0%,#0d2234 58%,#091a29 100%);
+    color:#f4f8fc;
+    text-align:left;
+    padding:76px 0 68px;
+}
+
+.hero{
+    width:90%;
+    max-width:1300px;
+    margin:0 auto;
+}
+
+.hero h1{
+    color:#f4f8fc;
+    font-size:clamp(42px,6vw,70px);
+    font-weight:800;
+    line-height:1.05;
+    letter-spacing:-2px;
+    text-transform:none;
+    margin:0 0 16px;
+}
+
+.hero h2{
+    color:#d1e1ec;
+    font-size:clamp(17px,2vw,22px);
+    font-weight:600;
+    line-height:1.55;
+    margin:0 0 20px;
+}
+
+.hero-description{
+    max-width:850px;
+    margin:0;
+    color:#c2d1de;
+    font-size:15px;
+    line-height:1.85;
+}
+
+.hero-links{
+    justify-content:flex-start;
+    gap:12px;
+    margin-top:28px;
+}
+
+.hero-links a{
+    min-width:0;
+    padding:11px 20px;
+    border:1px solid #52748b;
+    border-radius:8px;
+    background:#102f46;
+    color:#f5f9fc;
+    font-size:13px;
+}
+
+.hero-links a:first-child{
+    background:linear-gradient(135deg,#247eae,#17618d);
+    border-color:#368fba;
+}
+
+.hero-links a:hover{
+    background:#ffffff;
+    color:#102f46;
+    border-color:#ffffff;
+    transform:translateY(-2px);
+}
+
+@media(max-width:768px){
+    header{
+        padding:58px 0 52px;
+    }
+    .hero{
+        width:90%;
+        padding:0;
+    }
+    .hero h1{
+        font-size:clamp(36px,9vw,52px);
+        letter-spacing:-1.4px;
+        line-height:1.08;
+    }
+    .hero h2{
+        font-size:17px;
+        margin-bottom:17px;
+    }
+    .hero-description{
+        font-size:14px;
+        line-height:1.8;
+    }
+    .hero-links{
+        flex-direction:row;
+        flex-wrap:wrap;
+        justify-content:flex-start;
+        gap:10px;
+        margin-top:24px;
+    }
+    .hero-links a{
+        width:auto;
+        min-width:0;
+        padding:10px 16px;
+    }
+}
+
+@media(max-width:420px){
+    .hero h1{
+        font-size:36px;
+    }
+    .hero h2{
+        font-size:15px;
+    }
+}
